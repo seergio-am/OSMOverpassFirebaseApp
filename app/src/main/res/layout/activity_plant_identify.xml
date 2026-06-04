@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_plant_identify.xml
+    Layout para PlantIdentifyActivity
+    Estructura:
+      - ScrollView raíz
+        - Header con título e icono
+        - ImageView visor de la foto
+        - ProgressBar (spinner mientras llama a la API)
+        - LinearLayout layout_organos  (botones flor/hoja/fruto/corteza)
+        - LinearLayout layout_resultado (texto resultado + botones guardar/nueva)
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F1F8E9"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_header"
+            android:padding="16dp"
+            android:gravity="center_vertical">
+
+            <!-- BOTÓN VOLVER -->
+
+            <ImageButton
+                android:id="@+id/btn_back"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:src="@android:drawable/ic_media_previous"
+                android:tint="#FFFFFF"
+                android:contentDescription="Volver"/>
+
+            <!-- TÍTULO -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🌿"
+                    android:textSize="48sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Identificador de Plantas"
+                    android:textSize="22sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Powered by PlantNet API"
+                    android:textSize="13sp"
+                    android:textColor="#C8E6C9"/>
+
+            </LinearLayout>
+
+            <!-- ESPACIADOR -->
+
+            <View
+                android:layout_width="48dp"
+                android:layout_height="48dp"/>
+
+        </LinearLayout>
+
+        <!-- ── VISOR DE IMAGEN ─────────────────────────────────── -->
+        <ImageView
+            android:id="@+id/iv_visor"
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:scaleType="centerCrop"
+            android:background="@drawable/bg_image_placeholder"
+            android:contentDescription="Imagen de la planta"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp" />
+
+        <!-- ── PROGRESS BAR ────────────────────────────────────── -->
+        <ProgressBar
+            android:id="@+id/progress_bar"
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="#388E3C"
+            android:visibility="gone"
+            android:layout_marginVertical="24dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Analizando imagen..."
+            android:textColor="#388E3C"
+            android:textSize="14sp"
+            android:layout_gravity="center"
+            android:id="@+id/tv_analizando"
+            android:visibility="gone" />
+
+        <!-- ── BOTONES ÓRGANO ──────────────────────────────────── -->
+        <LinearLayout
+            android:id="@+id/layout_organos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="¿Qué parte de la planta has fotografiado?"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#1B5E20"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Fila 1: flor + hoja -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_flor"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:text="🌸 Flor"
+                    android:textSize="14sp"
+                    android:backgroundTint="#66BB6A"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="6dp"
+                    app:cornerRadius="12dp" />
+
+                <Button
+                    android:id="@+id/btn_hoja"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:text="🍃 Hoja"
+                    android:textSize="14sp"
+                    android:backgroundTint="#43A047"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="6dp"
+                    app:cornerRadius="12dp" />
+
+            </LinearLayout>
+
+            <!-- Fila 2: fruto + corteza -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <Button
+                    android:id="@+id/btn_fruto"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:text="🍎 Fruto"
+                    android:textSize="14sp"
+                    android:backgroundTint="#EF6C00"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="6dp"
+                    app:cornerRadius="12dp" />
+
+                <Button
+                    android:id="@+id/btn_corteza"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:text="🪵 Corteza"
+                    android:textSize="14sp"
+                    android:backgroundTint="#795548"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="6dp"
+                    app:cornerRadius="12dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ── RESULTADO ───────────────────────────────────────── -->
+        <LinearLayout
+            android:id="@+id/layout_resultado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Resultado de la identificación"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#1B5E20"
+                android:layout_marginBottom="10dp" />
+
+            <!-- Resultado de la API -->
+            <TextView
+                android:id="@+id/tv_resultado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="15sp"
+                android:textColor="#212121"
+                android:lineSpacingMultiplier="1.4"
+                android:background="#E8F5E9"
+                android:padding="12dp"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Botón guardar -->
+            <Button
+                android:id="@+id/btn_guardar"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="💾 Guardar avistamiento"
+                android:textSize="15sp"
+                android:backgroundTint="#1565C0"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Botón nueva foto -->
+            <Button
+                android:id="@+id/btn_nueva"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="📷 Nueva identificación"
+                android:textSize="15sp"
+                android:backgroundTint="#757575"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

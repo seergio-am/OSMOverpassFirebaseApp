@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent"
+ android:background="#F1F8E9"
+ android:fillViewport="true">
+
+```
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <!-- ICONO -->
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🌿"
+        android:textSize="72sp"/>
+
+    <!-- TÍTULO -->
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nature Explorer"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="#1B5E20"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Explora la naturaleza a tu alrededor"
+        android:textSize="14sp"
+        android:textColor="#558B2F"
+        android:layout_marginBottom="30dp"/>
+
+    <!-- TARJETA PRINCIPAL -->
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <Button
+                android:id="@+id/btnPlants"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="🌿 Identificar plantas"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2E7D32"/>
+
+            <Button
+                android:id="@+id/btnMap"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="15dp"
+                android:text="🗺️ Explorar mapa"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#43A047"/>
+
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="30dp"
+                android:text="🚪 Cerrar sesión"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#757575"/>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- PIE -->
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Selecciona una opción para comenzar"
+        android:textColor="#33691E"
+        android:textSize="13sp"/>
+
+</LinearLayout>
+```
+
+</ScrollView>

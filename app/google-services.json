@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "805592216104",
+    "firebase_url": "https://plantasv2-d9591-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "plantasv2-d9591",
+    "storage_bucket": "plantasv2-d9591.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:805592216104:android:79fbc07883f81b13413b1d",
+        "android_client_info": {
+          "package_name": "com.example.osmoverpassfirebaseapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": ""
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:805592216104:android:5933b392d6cad6d0413b1d",
+        "android_client_info": {
+          "package_name": "com.example.pruebas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": ""
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
